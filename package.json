@@ -1,0 +1,17 @@
+{
+  "name": "book-graph-hub",
+  "version": "0.1.0",
+  "description": "독서 모임 프로젝트 - 밑줄 문장과 메모를 모아 인물·개념 그래프로 잇는 개인 독서 지식 그래프 (Node.js + Claude Pro 구독)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "ocr": "node src/ocr-once.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

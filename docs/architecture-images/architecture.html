@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1680px;font-family:"Malgun Gothic",sans-serif;color:#13294b;position:relative;padding:22px 26px 26px;
+ background:linear-gradient(135deg,#f3f8ff 0%,#eef5ff 55%,#f5f1ff 100%)}
+h1{font-size:52px;font-weight:900;color:#0f2a5c;letter-spacing:-1px;line-height:1.05}
+h2{font-size:30px;font-weight:800;color:#2a5fb0;margin-top:2px}
+h2 small{font-size:18px;font-weight:700;color:#6a7fa6;margin-left:10px}
+.ico{width:1em;height:1em;object-fit:contain;flex:none}
+.main{display:flex;gap:100px;margin-top:18px;align-items:stretch}
+.grp{border:2px solid #4a8be0;border-radius:14px;background:rgba(255,255,255,.55);padding:14px 16px 16px}
+.grp.in{border:1.5px solid #8db8ef;background:rgba(240,247,255,.75);padding:10px 12px 12px}
+.gt{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;color:#0f2a5c;margin-bottom:12px}
+.gt .ico{font-size:28px}
+.in>.gt{font-size:19px;margin-bottom:10px}.in>.gt .ico{font-size:22px}
+.card{background:#fff;border:1.5px solid #9cc2f1;border-radius:11px;padding:12px 12px;box-shadow:0 2px 6px rgba(40,90,170,.08);min-width:0}
+.card.v{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.card.h{display:flex;align-items:flex-start;gap:12px}
+.card .ico{font-size:36px}
+.card.h .ico{font-size:40px;margin-top:2px}
+.card b{white-space:nowrap;font-size:18px;color:#0f2a5c;line-height:1.25;word-break:keep-all}
+.card .d{font-size:14.5px;color:#33476b;line-height:1.45;word-break:keep-all}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.chip{font-size:13.5px;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap}
+.gt .chip{font-size:14px}
+.cb{background:#e6efff;border:1px solid #7fa6e6;color:#1f4a99}.cg{background:#e3f6e8;border:1px solid #5fbf7a;color:#1d6b33}
+.cy{background:#fff6d6;border:1px solid #e3be47;color:#7a5a00}.cp{background:#f1e8ff;border:1px solid #b08be6;color:#5a2f9e}
+.band{border-radius:14px;padding:12px 18px 16px;margin-top:20px}
+.off{background:rgba(225,247,240,.9);border:2px solid #7fd1b4}
+.dev{background:rgba(238,232,255,.92);border:2px solid #b9a3ec;display:flex;align-items:center;gap:30px}
+.bt{font-size:23px;font-weight:800;color:#0f2a5c}
+.dev .bt{color:#5b39b8;flex:none;width:120px}
+.flow{display:flex;align-items:stretch;gap:56px;margin-top:10px}
+.flow .card{border-color:#9bd8c2}
+.dev .flow{margin:0;flex:1}.dev .card{border-color:#c4b2f0}
+.sep{width:2px;background:#c9b8f2;border-radius:2px;margin:0 -24px}
+.mods{display:grid;grid-template-columns:1fr;gap:5px;margin-top:6px;width:100%}
+.mods div{font-size:13.5px;border:1px solid #cfe0f7;border-radius:6px;padding:4px 6px;background:#f8fbff;white-space:nowrap;text-align:left}
+.mods div em{font-style:normal;color:#6a7fa6}
+svg#wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.pill{font-size:15px;font-weight:400;fill:#13294b}
+</style></head><body>
+<h1>book-graph-hub · 독서 모임 프로젝트</h1>
+<h2>시스템 아키텍처<small>기획안 기준 · 읽고, 잇고, 나누는 독서 지식 그래프</small></h2>
+
+<div class="main">
+ <div class="card v" id="user" style="width:130px;align-self:center"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/device-mobile.svg"><b>사용자 (나)</b><span class="d">휴대폰·PC<br>웹 브라우저</span></div>
+
+ <div class="grp" style="flex:1" id="gTab">
+  <div class="gt"><img class="ico" src="https://cdn.simpleicons.org/android">갤럭시 탭 · Termux 상시 실행<span class="chips" style="margin:0 0 0 6px"><span class="chip cy">Termux:Boot 자동 시작</span></span></div>
+  <div style="display:flex;gap:56px;align-items:stretch">
+   <div class="card v" id="fe" style="width:170px;justify-content:center">
+    <img class="ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg">
+    <b>웹 화면 (public/)</b><span class="d">HTML · JS · 빌드 없음</span>
+    <span class="d" style="text-align:left;margin-top:6px">① 서재 · 책 상세<br>② 밑줄 문장 · 메모<br>③ 인물·개념 그래프<br>④ 한 장 요약 카드</span>
+    <div class="chips" style="justify-content:center"><span class="chip cb">Cytoscape.js</span><span class="chip cb">PNG 저장</span></div>
+   </div>
+   <div class="grp in" style="flex:1" id="be">
+    <div class="gt"><img class="ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg">Node.js 서버</div>
+    <div style="display:grid;grid-template-columns:1fr 1.35fr 1fr 1.1fr;column-gap:56px;row-gap:74px">
+     <div class="card v" id="api"><img class="ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg"><b>Express</b><span class="d">server.js<br>REST API · 사진 업로드</span></div>
+     <div class="card v" id="mods"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/brain.svg"><b>AI 작업 모듈</b>
+      <div class="mods"><div>ocr <em>밑줄 추출</em></div><div>extractor <em>인물·개념</em></div><div>summarizer <em>한 장 요약</em></div><div>discussion <em>발제·반론</em></div></div></div>
+     <div class="card v" id="queue"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/list-check.svg"><b>ai-jobs 대기열</b><span class="d">한 번에 하나씩<br>실패 시 재시도</span></div>
+     <div class="card v" id="cli"><img class="ico" src="https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/claudecode-color.svg"><b>claude.js</b><span class="d">claude -p 비대화형 호출<br>모델은 작업별 환경변수</span></div>
+
+     <div class="card h" id="db" style="grid-column:1 / span 2"><img class="ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg">
+      <div><b>node:sqlite (설치 불필요)</b><div class="d">data/book-club.db · 책·문장·그래프 저장</div>
+      <div class="chips"><span class="chip cb">책</span><span class="chip cb">밑줄 문장 · 메모</span><span class="chip cg">인물 · 개념</span><span class="chip cg">관계</span><span class="chip cp">요약 · 발제</span></div></div>
+     </div>
+     <div class="card v" id="up"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/photo.svg"><b>data/uploads/</b><span class="d">책 페이지 사진<br>OCR이 이 폴더만 읽음</span></div>
+     <div class="card v" id="lock"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/lock.svg"><b>~/.claude-lock</b><span class="d">탭 전체에서 claude<br>하나만 실행</span><div class="chips" style="justify-content:center"><span class="chip cy">ai-news-hub와 공유</span></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="grp" style="width:200px;display:flex;flex-direction:column" id="gLlm">
+  <div class="gt">LLM</div>
+  <div class="card v" id="llm" style="flex:1;justify-content:center"><img class="ico" src="https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg"><b>Claude</b><span class="d">Claude Pro 구독<br>(API 키 없음)</span>
+   <div class="chips" style="justify-content:center;flex-direction:column;align-items:center"><span class="chip cg">haiku · OCR</span><span class="chip cp">sonnet · 추출 · 발제</span></div>
+   <span class="d" style="margin-top:8px">나 혼자 쓰는 용도만</span></div>
+ </div>
+</div>
+
+<div class="band off">
+ <div class="bt">AI 처리 흐름 (책 한 권 기준)</div>
+ <div class="flow">
+  <div class="card v" id="f1" style="flex:1"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/camera.svg"><b>페이지 사진</b><span class="d">밑줄 친 쪽 촬영</span></div>
+  <div class="card v" id="f2" style="flex:1"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/scan.svg"><b>OCR</b><span class="d">밑줄 문장 + 쪽수</span><div class="chips"><span class="chip cg">기능 4</span></div></div>
+  <div class="card v" id="f3" style="flex:1"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/brain.svg"><b>인물·개념 추출</b><span class="d">문장 · 메모에서</span><div class="chips"><span class="chip cg">B4 · E8</span></div></div>
+  <div class="card v" id="f4" style="flex:1"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/affiliate.svg"><b>지식 그래프</b><span class="d">인물 네트워크<br>개념 마인드맵</span></div>
+  <div class="card v" id="f5" style="flex:1"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/layout-board.svg"><b>한 장 요약</b><span class="d">인포그래픽 PNG</span><div class="chips"><span class="chip cg">A3</span></div></div>
+  <div class="card v" id="f6" style="flex:1"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/messages.svg"><b>발제문·반론</b><span class="d">밑줄을 근거로</span><div class="chips"><span class="chip cg">기능 2</span></div></div>
+  <div class="card v" id="f7" style="flex:1"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/share.svg"><b>모임 공유</b><span class="d">이미지 · 링크 내보내기</span><div class="chips"><span class="chip cg">기능 9</span></div></div>
+ </div>
+</div>
+
+<div class="band dev">
+ <div class="bt">개발·운영 보조</div>
+ <div class="flow">
+  <div class="card h" id="d1" style="flex:1;align-items:center"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/device-desktop.svg"><div><b>개발 PC</b><div class="d">기능 개발 · 확인</div></div></div>
+  <div class="card h" id="d2" style="flex:1;align-items:center"><img class="ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"><div><b>GitHub</b><div class="d">코드 저장소</div></div></div>
+  <div class="card h" id="d3" style="flex:1;align-items:center"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/device-tablet.svg"><div><b>탭에 반영</b><div class="d">git pull · npm start</div></div></div>
+  <div class="sep"></div>
+  <div class="card h" id="d4" style="flex:1.3;align-items:center"><img class="ico" src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.19.0/icons/outline/terminal-2.svg"><div><b>remote-ai (PC)</b><div class="d">탭 claude가 안 될 때<br>PC의 최신 claude가 대신 처리</div></div></div>
+  <div class="card h" id="d5" style="flex:1.3;align-items:center"><img class="ico" src="https://cdn.simpleicons.org/tailscale"><div><b>Tailscale</b><div class="d">탭 · 휴대폰 · PC만 연결<br>외부 공개 안 함</div></div></div>
+ </div>
+</div>
+
+<svg id="wires"></svg>
+<script>
+window.addEventListener("load",()=>{
+const C='#2f74d0';
+function R(id){const r=document.getElementById(id).getBoundingClientRect();return{l:r.left+scrollX,t:r.top+scrollY,r:r.right+scrollX,b:r.bottom+scrollY,cx:(r.left+r.right)/2+scrollX,cy:(r.top+r.bottom)/2+scrollY}}
+const svg=document.getElementById('wires');
+svg.setAttribute('width',document.body.scrollWidth);svg.setAttribute('height',document.body.scrollHeight);
+svg.innerHTML=`<defs>
+<marker id="h" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="${C}"/></marker></defs>`;
+function path(pts,both,label){
+  let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length;i++)d+=` L${pts[i][0]},${pts[i][1]}`;
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',C);p.setAttribute('stroke-width','2.2');
+  p.setAttribute('marker-end','url(#h)');if(both)p.setAttribute('marker-start','url(#h)');svg.appendChild(p);
+  if(label){const [x,y]=label.at;const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('class','pill');t.setAttribute('x',x);t.setAttribute('y',y+4);t.setAttribute('text-anchor','middle');t.textContent=label.t;svg.appendChild(t);}
+}
+function dot(x,y){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',4);c.setAttribute('fill','#fff');c.setAttribute('stroke',C);c.setAttribute('stroke-width',2);svg.appendChild(c);}
+const g=4;
+const H=(a,b,both,label)=>{const A=R(a),B=R(b);const y=Math.max(A.t,B.t)+Math.min(A.b-A.t,B.b-B.t)/2;path([[A.r+g,y],[B.l-g,y]],both,label&&{...label,at:[(A.r+B.l)/2,y-16]});};
+const V=(a,b,x,both)=>{const A=R(a),B=R(b);path([[x,A.b+g],[x,B.t-g]],both);};
+// 사용자 → 웹 화면 (Tailscale)
+(()=>{const A=R('user'),B=R('fe'),G=R('gTab');path([[A.r+g,A.cy],[B.l-g,A.cy]],true,{t:'Tailscale',at:[(A.r+G.l)/2,A.cy-16]});})();
+// 웹 화면 ↔ API
+(()=>{const A=R('fe'),B=R('api');path([[A.r+g,B.cy-14],[B.l-g,B.cy-14]],false);path([[B.l-g,B.cy+14],[A.r+g,B.cy+14]],false);})();
+H('api','mods');H('mods','queue');H('queue','cli');
+// claude.js ↔ Claude
+(()=>{const A=R('cli'),L=R('llm'),G1=R('gTab'),G2=R('gLlm');path([[A.r+g,A.cy],[L.l-g,A.cy]],true,{t:'claude -p',at:[(G1.r+G2.l)/2,A.cy-16]});})();
+// API ↔ DB, 모듈 ↔ DB
+(()=>{const A=R('api');V('api','db',A.cx,true);const M=R('mods');V('mods','db',M.cx,true);})();
+// claude.js ↔ 잠금
+(()=>{const A=R('cli');V('cli','lock',A.cx,true);})();
+['f1','f2','f3','f4','f5','f6','f7'].reduce((a,b)=>{H(a,b);return b});
+['d1','d2','d3'].reduce((a,b)=>{H(a,b);return b});
+});
+</script>
+</body></html>
