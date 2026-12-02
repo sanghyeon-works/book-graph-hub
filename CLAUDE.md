@@ -9,7 +9,7 @@
   구독을 제공할 수 없으므로 **나 혼자 쓰는 용도**로만. 모임 기능은 결과물을 이미지·링크로 내보내 공유하는 방식.
 - 운영 목표: 갤럭시 탭(32비트, Termux, Claude Code 2.1.112 고정)에서 ai-news-hub 와 함께 상시 실행, Tailscale 로 접속.
   포트는 3001 (ai-news-hub 가 3000).
-- `~/.claude-lock` 공유 잠금으로 탭 전체에서 claude 를 한 번에 하나만. ai-news-hub 쪽 적용은 사용자 확인 후.
+- `~/.claude-lock` 공유 잠금으로 탭 전체에서 claude 를 한 번에 하나만. ai-news-hub 에도 같은 잠금 적용(12-02, `../ai-news-hub/src/claude-lock.js` — 두 파일 방식을 맞출 것).
 - OCR 은 `--tools Read --allowedTools Read`, cwd 를 `data/uploads` 로 두고 그 폴더 사진만 읽게 함. 그 외 claude 호출은 도구 없이.
 - 책 전문은 저장하지 않는다 (저작권). 사용자가 고른 밑줄 문장·메모만.
 
